@@ -1,9 +1,8 @@
-#include "scenes.hpp"
+#include "scenes/scenes.hpp"
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({800, 600}), "WorldControl",
-                            sf::Style::Titlebar | sf::Style::Resize | sf::Style::Close);
+    sf::RenderWindow window(sf::VideoMode({800, 600}), "WorldControl", sf::Style::Titlebar | sf::Style::Resize | sf::Style::Close);
     window.setFramerateLimit(60);
 
     SceneManager scenes;

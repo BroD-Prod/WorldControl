@@ -1,6 +1,6 @@
 #pragma once
-#include "SceneManager.hpp"
-#include "IsoMap.hpp"
+#include "../scenes/SceneManager.hpp"
+#include "../IsoMap/IsoMap.hpp"
 
 class TitleScene : public Scene
 {
@@ -23,7 +23,7 @@ public:
     using Scene::Scene;
     void handleEvent(const sf::Event& event) override;
     void draw(sf::RenderTarget& target) override;
-    void update(sf::Time dt);
+    void update(sf::Time dt) override;
     sf::Vector2i mousePixel;
 };
 
@@ -34,6 +34,14 @@ public:
     void handleEvent(const sf::Event& event) override;
     void draw(sf::RenderTarget& target) override;
     sf::Vector2i mousePixel;
+};
+
+class OptionsScene : public Scene
+{
+    using Scene::Scene;
+    void handleEvent(const sf::Event& event) override;
+    void draw(sf::RenderTarget& target) override;
+    sf::Vector2i mousePixel; 
 };
 
 class CreditsScene : public Scene

@@ -32,6 +32,6 @@ target_sources(
     WorldControl
     PRIVATE
         src/main.cpp
-        src/scenes.cpp
-        src/IsoMap.cpp
+        src/scenes/scenes.cpp
+        src/IsoMap/IsoMap.cpp
 )

@@ -1,8 +1,9 @@
 #include "IsoMap.hpp"
 #include <cmath>
+#include <iostream>
 
 IsoMap::IsoMap(int width, int height, sf::Vector2f origin)
-    : width(width), height(height), origin(origin), tiles(width * height, 0)
+    : width(width), height(height), origin(origin), tiles(width * height), grassTexture("assets/Grass_Animation.png")
 {
 }
 
@@ -25,22 +26,28 @@ bool IsoMap::inBounds(sf::Vector2i t) const
     return t.x >= 0 && t.y >= 0 && t.x < width && t.y < height;
 }
 
+void IsoMap::update(sf::Time dt)
+{
+    time += dt.asSeconds();
+    if(time >= 0.5f){
+        frame = (frame + 1) % 4;
+        time -= 0.5f;
+    }
+}
+
 void IsoMap::draw(sf::RenderTarget& target) const
 {
-    sf::ConvexShape tile(4);
-    tile.setPoint(0, {0.f, -TILE_H / 2.f});
-    tile.setPoint(1, {TILE_W / 2.f, 0.f});
-    tile.setPoint(2, {0.f, TILE_H / 2.f});
-    tile.setPoint(3, {-TILE_W / 2.f, 0.f});
-    tile.setOutlineThickness(1.f);
-    tile.setOutlineColor(sf::Color(40, 60, 80));
+    sf::Sprite grass(grassTexture);
+    grass.setOrigin({32.f, 16.f});
 
     for (int y = 0; y < height; ++y)
         for (int x = 0; x < width; ++x)
         {
-            tile.setFillColor((x + y) % 2 ? sf::Color(30, 50, 30) : sf::Color(35, 60, 35));
-            tile.setPosition(gridToScreen(x, y));
-            target.draw(tile);
+            int tileFrame = (frame + (x + y) / 3) % 4;
+            int left = tileFrame * 64;
+            grass.setTextureRect(sf::IntRect({left, 0}, {64, 32}));
+            grass.setPosition(gridToScreen(x, y));
+            target.draw(grass);
         }
 }
 

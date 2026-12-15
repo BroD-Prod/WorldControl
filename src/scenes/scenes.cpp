@@ -1,4 +1,4 @@
-#include "scenes.hpp"
+#include "../scenes/scenes.hpp"
 
 namespace
 {
@@ -19,7 +19,8 @@ namespace
 void TitleScene::handleEvent(const sf::Event& event)
 {
     if (pressed(event, sf::Keyboard::Key::Enter)) scenes.replace<PlayingScene>();
-    if (pressed(event, sf::Keyboard::Key::C))     scenes.push<CreditsScene>();
+    if (pressed(event, sf::Keyboard::Key::C)) scenes.push<CreditsScene>();
+    if (pressed(event, sf::Keyboard::Key::O)) scenes.push<OptionsScene>();
     if (pressed(event, sf::Keyboard::Key::Escape)) scenes.pop();
 }
 
@@ -60,16 +61,30 @@ void PlayingScene::update(sf::Time dt)
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) move.x += 2/3.f;
 
     camera.move(move * speed * dt.asSeconds());
+    map.update(dt);
 }
 
 void PauseScene::handleEvent(const sf::Event& event)
 {
     if (pressed(event, sf::Keyboard::Key::Escape)) scenes.pop();
-    if (pressed(event, sf::Keyboard::Key::Q))      scenes.replace<TitleScene>();
+    if (pressed(event, sf::Keyboard::Key::Q)) scenes.replace<TitleScene>();
+    if (pressed(event,sf::Keyboard::Key::O)) scenes.push<OptionsScene>();
 }
+
 void PauseScene::draw(sf::RenderTarget& target) 
 { 
     fill(target, sf::Color(0, 0, 0, 150)); 
+}
+
+void OptionsScene::handleEvent(const sf::Event& event)
+{
+    if (pressed(event, sf::Keyboard::Key::O)) scenes.push<OptionsScene>();
+    if (pressed(event, sf::Keyboard::Key::Escape)) scenes.pop();
+}
+
+void OptionsScene::draw(sf::RenderTarget& target)
+{
+    fill(target, sf::Color(100, 20, 20, 225));
 }
 
 void CreditsScene::handleEvent(const sf::Event& event)
